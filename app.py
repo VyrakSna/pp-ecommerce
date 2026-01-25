@@ -1,5 +1,8 @@
 from http.client import responses
+from msvcrt import getch
+from wsgiref.validate import assert_
 
+import requests
 from flask import Flask, render_template, request, jsonify
 from flask_mail import Mail, Message
 import json
@@ -82,6 +85,9 @@ paypalrestsdk.configure({
     "client_secret": os.environ.get('PAYPAL_CLIENT_SECRET')
 })
 
+
+
+
 client_id = os.environ.get('PAYPAL_CLIENT_ID')
 secret = os.environ.get('PAYPAL_CLIENT_SECRET')
 @app.route('/create-order', methods=['POST'])
@@ -125,8 +131,6 @@ def create_order():
 @app.route('/')
 def catalog():
     return render_template('catalog.html', products=PRODUCTS)
-
-
 
 
 @app.route('/product/<int:product_id>')
